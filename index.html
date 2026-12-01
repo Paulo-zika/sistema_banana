@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banana · Franca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="logo">Banana</div>
+        <div class="city">Franca, SP</div>
+      </div>
+      <div class="top-meta">
+        <p class="lot">Prata-anã</p>
+        <p class="live"><span class="dot" aria-hidden="true"></span><span id="headerWeight">18,24</span><small>kg</small></p>
+        <p class="clock-line"><time id="clock">--:--:--</time> · <span id="shiftLabel">turno</span></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="floor">
+    <section data-view="bancada">
+      <p class="eyebrow">Linha 2 · Iracema</p>
+      <h1>Pesar</h1>
+
+      <div class="bancada-grid">
+        <div>
+          <div class="ann">
+            <button type="button" id="modeLamp" data-key="mode">banana</button>
+            <span data-ann="estavel" class="on">certo</span>
+            <span data-ann="fora">errado</span>
+          </div>
+          <div class="lcd-num">
+            <span id="readout">18,24</span><small>kg</small>
+          </div>
+          <p class="lcd-sub" id="subline">caixa vazia 1,20 kg</p>
+
+          <div class="tol">
+            <div class="tol-track" aria-hidden="true">
+              <div class="tol-band"></div>
+              <div class="tol-mark" id="tolMark" style="left: 52.5%"></div>
+            </div>
+            <div class="tol-labels">
+              <span style="left: 18.75%">17,70</span>
+              <span style="left: 37.5%">18,00</span>
+              <span style="left: 56.25%">18,30</span>
+            </div>
+          </div>
+
+          <div class="keys">
+            <button type="button" class="key" data-key="tare">Tara</button>
+            <button type="button" class="key" data-key="zero">Zerar</button>
+            <button type="button" class="key key-go" data-key="confirm">Confirmar</button>
+          </div>
+          <p class="scale-msg ok" id="scaleMsg">Pode passar.</p>
+          <div class="slit" aria-hidden="true"></div>
+          <div class="slip-slot" id="slipSlot">
+            <div class="slip">
+              <div class="slip-top"><span>Banana · Franca</span><span id="slipKind">original</span></div>
+              <div class="slip-peso"><b id="slipWeight">18,24 kg</b></div>
+              <p class="quiet">caixa <span id="slipBox">036</span> · lote 26-1847 · <span id="slipTime">—</span></p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side">
+          <h2>Já pesadas</h2>
+          <div id="tape">
+            <div class="tape-row" data-ago="4"><span>036</span><span>18,24</span><span data-time>—</span><span class="ok">entrou</span></div>
+            <div class="tape-row" data-ago="22"><span>033</span><span>18,30</span><span data-time>—</span><span class="lim">no limite</span></div>
+            <div class="tape-row is-bad" data-ago="41"><span>—</span><span>18,71</span><span data-time>—</span><span>fora</span></div>
+          </div>
+          <p class="quiet">Palete 14 · <span data-bind="ratio">36 de 48</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <section data-view="palete">
+      <p class="eyebrow">Toca a caixa</p>
+      <h1>Palete 14</h1>
+      <p class="lede"><span data-bind="ratio">36 de 48</span> · <span data-bind="pkg">652,4</span> kg</p>
+      <div class="palete-layout">
+        <div id="stack"></div>
+        <aside class="detail" id="boxDetail">
+          <p class="eyebrow">Caixa 036</p>
+          <p class="detail-peso">18,24 <small>kg</small></p>
+          <p>Andar 5, lugar 4</p>
+        </aside>
+      </div>
+    </section>
+    </div>
+
+    <div class="split">
+    <section data-view="etiqueta">
+      <p class="eyebrow">Imprime e cola</p>
+      <h1>Etiqueta</h1>
+      <div class="toggles">
+        <button type="button" class="key is-down" data-label="caixa">Caixa</button>
+        <button type="button" class="key" data-label="palete">Palete</button>
+        <button type="button" class="key is-down" data-copy="original">Original</button>
+        <button type="button" class="key" data-copy="copia">Cópia</button>
+      </div>
+      <article class="label" id="label">
+        <div class="label-top">
+          <strong>Banana</strong>
+          <span>Franca, SP</span>
+        </div>
+        <h2 class="what only-box">Prata-anã</h2>
+        <h2 class="what only-pallet" hidden>Palete 14</h2>
+        <div class="peso only-box"><span id="labelBoxWeight">18,24</span><small>kg</small></div>
+        <div class="peso only-pallet" hidden><span id="labelPalWeight">652,4</span><small>kg</small></div>
+        <p class="meta only-box">
+          lote 26-1847<br>
+          caixa <span id="labelBoxNo">036</span> · palete 14<br>
+          Sítio Recreio<br>
+          até <span data-day="12">—</span>
+        </p>
+        <p class="meta only-pallet" hidden>
+          lote 26-1847<br>
+          <span data-bind="count">36</span> de 48
+        </p>
+        <div class="stamp" id="copyStamp" hidden>Cópia</div>
+        <svg id="bars" class="bars" role="img" aria-label="Código de barras ilustrativo"></svg>
+        <p class="hr" id="hrCode">lote 1847 · caixa 036 · 18,24 kg</p>
+      </article>
+    </section>
+
+    <section data-view="mesa">
+      <p class="eyebrow">Lote de hoje</p>
+      <h1>Separar</h1>
+      <table class="book">
+        <thead>
+          <tr><th>Banana</th><th class="num">Kg</th><th>Vai para</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Nanica</td><td class="num">2.394</td><td>câmara 1</td></tr>
+          <tr><td>Prata</td><td class="num">864</td><td>câmara 1</td></tr>
+          <tr class="out"><td>Descarte</td><td class="num">210</td><td>não paga</td></tr>
+        </tbody>
+      </table>
+    </section>
+    </div>
+
+    <div class="split">
+    <section data-view="doca">
+      <p class="eyebrow">Curitiba · placa RTB2E19</p>
+      <h1>Caminhão</h1>
+      <div class="doca-layout">
+        <div class="truck" aria-label="Baú visto de cima">
+          <div class="bays">
+            <div class="bay"><b>07</b><span>13,5°</span></div>
+            <div class="bay"><b>06</b><span>13,4°</span></div>
+            <div class="bay"><b>08</b><span>13,6°</span></div>
+            <div class="bay"><b>10</b><span>13,5°</span></div>
+            <div class="bay is-hold"><b>09</b><strong>não sobe</strong></div>
+            <div class="bay"><b>12</b><span>13,5°</span></div>
+            <div class="bay"><b>11</b><span>13,6°</span></div>
+            <div class="bay is-empty">livre</div>
+          </div>
+        </div>
+        <p class="hold-note">O 09 está frio. Não sobe.</p>
+      </div>
+    </section>
+
+    <section data-view="turno">
+      <p class="eyebrow" id="shiftWindow">14:00–22:00</p>
+      <h1>Turno</h1>
+      <div class="line">
+        <div>
+          <h2>Linha 1</h2>
+          <p class="who">Damião · Nanica</p>
+        </div>
+        <div class="ticks" style="--w: 72%"></div>
+        <div class="line-num"><b>214</b><span>kg por hora</span></div>
+      </div>
+      <div class="line">
+        <div>
+          <h2>Linha 2</h2>
+          <p class="who">Iracema · Prata-anã</p>
+        </div>
+        <div class="ticks" style="--w: 100%"></div>
+        <div class="line-num"><b>286</b><span>kg por hora</span></div>
+      </div>
+      <div class="line">
+        <div>
+          <h2>Linha 3</h2>
+          <p class="who">parada</p>
+        </div>
+        <div class="ticks idle"></div>
+        <div class="line-num"><b>0</b><span>kg por hora</span></div>
+      </div>
+      <p class="sum">4.100 <small>de 6.000 kg</small></p>
+    </section>
+    </div>
+
+    <section data-view="lote">
+      <p class="eyebrow">Sítio Recreio</p>
+      <h1>Nivaldo Pires</h1>
+      <p class="lede">Aproveitou 93,9%.</p>
+      <div class="totals">
+        <div>
+          <span class="eyebrow">Chegou</span>
+          <strong>4.844</strong>
+          <em>kg de cacho</em>
+        </div>
+        <div>
+          <span class="eyebrow">Embalado</span>
+          <strong>3.258</strong>
+          <em>kg em caixa</em>
+        </div>
+      </div>
+      <div class="prices">
+        <div class="price-line"><span>Nanica</span><b>R$ 5.745,60</b></div>
+        <div class="price-line"><span>Prata</span><b>R$ 1.555,20</b></div>
+        <div class="price-line"><span>Descarte</span><b>não paga</b></div>
+        <div class="price-line is-total"><span>A pagar</span><b>R$ 7.300,80</b></div>
+      </div>
+    </section>
+
+    <section data-view="estoque">
+      <p class="eyebrow">Onde está</p>
+      <h1>Estoque</h1>
+      <div class="places">
+        <div class="place"><span>Pátio</span><strong>980</strong><em>kg de cacho</em></div>
+        <div class="place"><span>Mesa</span><strong>48</strong><em>kg na mesa</em></div>
+        <div class="place"><span>Câmara 1</span><strong>12.480</strong><em>kg de caixa · 13,5°C</em></div>
+        <div class="place"><span>Caminhão</span><strong>1.728</strong><em>kg embarcado</em></div>
+        <div class="place warn"><span>Descarte</span><strong>420</strong><em>kg hoje</em></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
